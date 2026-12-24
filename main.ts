@@ -20,10 +20,11 @@ const lines = text.split('\n').filter((l) => l.trim() !== '');
 // First line is the number of moments that follow.
 const moments = lines.slice(1);
 const answers = moments.map((line) => {
-  const parts = line.trim().split(/\s+/).map(Number);
-  const size = parts[1];
-  const ceiling = parts[2];
-  const capacity = parts[3];
+  // Only fields 1..3 are read; converting the whole row wasted work.
+  const parts = line.trim().split(/\s+/);
+  const size = Number(parts[1]);
+  const ceiling = Number(parts[2]);
+  const capacity = Number(parts[3]);
   const bid = 3 * size + 1;
   return size <= capacity && bid <= ceiling ? String(bid) : 'pass';
 });
